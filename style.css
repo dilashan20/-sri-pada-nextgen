@@ -3,3 +3,8 @@
 #game-shell::after{content:"";position:absolute;inset:-12%;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 52% 24%,rgba(232,219,181,.12),transparent 34%),linear-gradient(180deg,rgba(196,211,197,.055),transparent 42%,rgba(4,13,11,.10));mix-blend-mode:screen;animation:highland-haze 18s ease-in-out infinite alternate}
 @keyframes highland-haze{0%{transform:translate3d(-1.2%,0,0);opacity:.48}100%{transform:translate3d(1.2%,1%,0);opacity:.82}}
 @media(prefers-reduced-motion:reduce){#game-shell::after{animation:none}}
+
+/* High-altitude cinematic light treatment */
+#game-shell::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 24% 18% at 72% 20%,rgba(255,239,194,.17),transparent 78%),linear-gradient(180deg,rgba(176,207,205,.08),transparent 34%,rgba(5,17,14,.12));mix-blend-mode:screen}
+.hud,.topbar,.intro,.panel,.toast,.mobile-controls{isolation:isolate}
+@media(max-width:700px){.intro{max-width:560px}.primary,.secondary{padding:14px 17px}.hud{backdrop-filter:blur(2px)}}
