@@ -1,25 +1,34 @@
-# Sri Pada NextGen
+# Sri Pada NextGen — The Sacred Ascent
 
-A lightweight, static browser-based 3D exploration prototype inspired by the Sri Pada mountain landscape.
+A browser-based, third-person 3D mountain exploration game inspired by the Sri Pada landscape. Built with vanilla JavaScript and WebGL; no build tools or game engine installation required.
 
-## Run locally
-Open `index.html` in a modern browser with WebGL enabled. No build step or package installation is required.
+## Play
+Open the GitHub Pages site after enabling Pages in **Settings → Pages → Deploy from a branch → main → /(root)**.
 
 ## Controls
-- **WASD / Arrow keys:** move
-- **Drag on the game view:** look around
-- **Mobile:** use the on-screen directional pad and drag to look
-- **Jump:** Space / mobile jump button
+- **W / ↑:** walk forward along the mountain path
+- **S / ↓:** walk backward
+- **A / ←, D / →:** steer
+- **Shift:** move faster
+- **Space:** jump
+- **Mouse / touch drag:** rotate the camera
+- **Escape / pause button:** pause
+- **Mobile:** on-screen movement pad and jump button; landscape orientation is recommended
 
-## GitHub Pages
-1. Open repository **Settings → Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Choose branch **main** and folder **/(root)**, then save.
-4. Wait for GitHub Pages to publish the site.
+## Game features
+- Procedural WebGL mountain terrain, forest, rocks, stone path, stair sections and a summit landmark
+- Third-person player avatar and camera
+- Four progression waypoints and three collectible sacred tokens
+- Altitude and objective HUD, progress bar, pause/restart and completion screen
+- Local browser save/continue using localStorage
+- Procedural sound cues with an on/off control
+- Responsive desktop and mobile controls
+- No external JavaScript libraries or paid hosting
 
-The game is an early procedural prototype. Terrain, vegetation, character animation, landmarks, audio, and performance tuning will be expanded in later milestones.
+## Project files
+- `index.html` — menus, HUD and controls
+- `style.css` — responsive cinematic interface
+- `game.js` — WebGL renderer, world generation, movement, missions, collectibles and save system
 
-## Files
-- `index.html` — game shell and HUD
-- `style.css` — responsive cinematic interface and mobile controls
-- `game.js` — WebGL terrain scene and movement/camera prototype
+## Notes
+This is a complete playable **first release** built from procedural low-poly assets. It is not a photorealistic reconstruction of the real Sri Pada trail and does not include online multiplayer, voice acting, or downloaded high-detail character/terrain assets. Those would require additional art, testing and production phases.
