@@ -1,23 +1,37 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#081713">
-  <meta name="description" content="Sri Pada NextGen — a cinematic browser exploration prototype.">
-  <title>SRI PADA — NEXTGEN</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#081713">
+<meta name="description" content="Sri Pada NextGen — a cinematic 3D mountain journey in your browser.">
+<title>SRI PADA NEXTGEN — THE SACRED ASCENT</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main id="game-shell">
-    <canvas id="game" aria-label="Sri Pada 3D game"></canvas>
-    <div class="vignette"></div>
-    <header class="topbar"><div class="brand">SRI PADA <span>NEXTGEN</span></div><div class="chapter">THE SACRED ASCENT <i></i></div></header>
-    <section class="intro" id="intro"><p class="eyebrow">SRI LANKA • INTERACTIVE EXPERIENCE</p><h1>THE PATH<br><em>ABOVE THE CLOUDS</em></h1><p class="sub">A journey begins with a single step.</p><button id="start">BEGIN JOURNEY <b>↗</b></button><small>WASD / ARROWS TO MOVE · DRAG TO LOOK</small></section>
-    <div class="hud" id="hud"><div><span class="dot"></span> EXPLORATION MODE</div><div id="coords">ALTITUDE  1,600 M</div></div>
-    <div class="mobile-controls" id="mobile-controls"><div class="pad"><button data-key="left">‹</button><button data-key="forward">↑</button><button data-key="back">↓</button><button data-key="right">›</button></div><button class="jump" data-key="jump">JUMP</button></div>
-    <div class="loading" id="loading">PREPARING THE HIGHLANDS…</div>
-  </main>
-  <script src="game.js"></script>
+<main id="game-shell">
+<canvas id="game" aria-label="Sri Pada NextGen 3D exploration game"></canvas>
+<div class="vignette"></div>
+<header class="topbar"><a class="brand" href="#" aria-label="Sri Pada NextGen">SRI PADA <span>NEXTGEN</span></a><div class="chapter">THE SACRED ASCENT <i></i></div><button id="pause" class="icon-btn" aria-label="Pause game">Ⅱ</button></header>
+<section class="intro" id="intro">
+<p class="eyebrow">SRI LANKA · AN INTERACTIVE MOUNTAIN JOURNEY</p>
+<h1>THE PATH<br><em>ABOVE THE CLOUDS</em></h1>
+<p class="sub">A journey of patience, courage and discovery.</p>
+<div class="intro-actions"><button id="start" class="primary">BEGIN JOURNEY <b>↗</b></button><button id="continue" class="secondary">CONTINUE</button></div>
+<small>WASD / ARROWS TO MOVE · DRAG TO LOOK · SPACE TO JUMP</small>
+</section>
+<section class="panel hidden" id="pause-panel"><p class="eyebrow">JOURNEY PAUSED</p><h2>Take a breath.</h2><button id="resume" class="primary">RESUME JOURNEY</button><button id="restart" class="secondary">RESTART JOURNEY</button></section>
+<section class="panel hidden" id="complete-panel"><p class="eyebrow">THE SUMMIT</p><h2>You made it.</h2><p>The climb is over. The memory of the journey remains.</p><button id="play-again" class="primary">PLAY AGAIN</button></section>
+<div class="hud" id="hud">
+<div class="hud-left"><span class="status"><i></i> EXPLORATION</span><span id="altitude">ALTITUDE · 1,600 M</span></div>
+<div class="mission"><small>CURRENT OBJECTIVE</small><strong id="objective">Follow the mountain path</strong><div class="progress"><span id="progress"></span></div><small id="progress-label">0 / 4 WAYPOINTS</small></div>
+<div class="hud-right"><span id="collect-count">✦ 0 / 3</span><button id="sound" class="sound-btn" aria-label="Toggle sound">♪ ON</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="mobile-controls" id="mobile-controls"><div class="pad"><button data-key="left">‹</button><button data-key="forward">↑</button><button data-key="back">↓</button><button data-key="right">›</button></div><button class="jump" data-key="jump">JUMP</button></div>
+<div class="loading" id="loading">PREPARING THE HIGHLANDS…</div>
+<div class="crosshair"></div>
+</main>
+<script src="game.js"></script>
 </body>
 </html>
