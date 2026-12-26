@@ -1,4 +1,5 @@
 (() => {
+try {
 "use strict";
 const $=id=>document.getElementById(id);
 const canvas=$("game"),gl=canvas.getContext("webgl",{antialias:true,alpha:false,powerPreference:"high-performance"});
@@ -62,4 +63,23 @@ function togglePause(){if(!started)return;paused=!paused;$("pause-panel").classL
 $("start").addEventListener("click",()=>{reset();beep(520);});$("continue").addEventListener("click",()=>{if(load()){$("game-shell").classList.add("playing");started=true;paused=false;$("intro").classList.add("hide");$("hud").classList.add("show");updateHud();toast("JOURNEY RESTORED");}else reset();});$("pause").addEventListener("click",togglePause);$("resume").addEventListener("click",togglePause);$("restart").addEventListener("click",()=>{localStorage.removeItem("sriPadaNextGenSave");reset();});$("play-again").addEventListener("click",()=>{localStorage.removeItem("sriPadaNextGenSave");reset();});$("sound").addEventListener("click",()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"♪ ON":"♪ OFF";if(soundOn)beep();});
 if(load())$("continue").style.display="inline-block";else $("continue").style.display="none";updateHud();
 let last=0;function loop(t){let dt=Math.min((t-last)/1000,.04);last=t;update(dt);render();requestAnimationFrame(loop);}requestAnimationFrame(loop);
+ } catch (error) {
+  console.error("Sri Pada NextGen startup failed:", error);
+  const panel = document.getElementById("loading");
+  if (panel) {
+    panel.style.opacity = "1";
+    panel.style.zIndex = "20";
+    panel.style.left = "50%";
+    panel.style.bottom = "auto";
+    panel.style.top = "50%";
+    panel.style.transform = "translate(-50%,-50%)";
+    panel.style.width = "min(90vw,560px)";
+    panel.style.padding = "22px";
+    panel.style.background = "rgba(6,19,16,.96)";
+    panel.style.border = "1px solid #d8bd83";
+    panel.style.lineHeight = "1.7";
+    panel.style.textAlign = "center";
+    panel.textContent = "GAME START ERROR: " + (error && error.message ? error.message : String(error)) + " — Reload the page and try again.";
+  }
+}
 })();
